@@ -1,4 +1,4 @@
-"""Compute test-set metrics, write artifacts/metrics.json, exit 1 if accuracy is below the threshold."""
+"""Compute test-set metrics and exit 1 if accuracy is below the threshold."""
 
 import json
 import sys
@@ -19,7 +19,6 @@ def main() -> int:
         "f1_macro": f1_score(y_test, y_pred, average="macro"),
         "confusion_matrix": confusion_matrix(y_test, y_pred).tolist(),
     }
-    (ARTIFACTS / "metrics.json").write_text(json.dumps(metrics, indent=2))
     print(json.dumps(metrics, indent=2))
 
     # Quality gate: a non-zero exit stops CI before the model is shipped.
