@@ -47,7 +47,7 @@ services:
       - s3
 
   # Approach B: code-only image, loads the model from local S3 at startup.
-  api-code-only-image:
+  api-model-in-s3:
     build:
       context: .
       dockerfile: docker/Dockerfile.code-only-image

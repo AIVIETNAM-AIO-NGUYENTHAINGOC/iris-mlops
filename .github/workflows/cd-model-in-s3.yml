@@ -1,4 +1,4 @@
-name: "CD: code-only image + model in S3"
+name: "CD: model in S3"
 
 # Approach B: push the model to S3 only when model code changed, and rebuild the
 # code-only image only when API code changed. Both compare against what is already in S3 / ECR.
@@ -15,14 +15,14 @@ permissions:
   id-token: write # OIDC to AWS
 
 concurrency:
-  group: cd-code-only-image
+  group: cd-model-in-s3
   cancel-in-progress: false
 
 env:
   AWS_REGION: ap-southeast-1
   ECR_REPOSITORY: iris-api
   CLUSTER: iris-mlops
-  SERVICE: iris-code-only-image
+  SERVICE: iris-model-in-s3
   SHA: ${{ github.event.workflow_run.head_sha }} # the commit CI tested
 
 jobs:

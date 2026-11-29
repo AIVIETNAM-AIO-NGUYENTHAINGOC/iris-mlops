@@ -147,12 +147,12 @@ Resources:
                   - ecs:DescribeServices
                 Resource:
                   - !Ref ModelInImageService
-                  - !Ref CodeOnlyImageService
+                  - !Ref ModelInS3Service
               - Effect: Allow
                 Action: iam:PassRole
                 Resource:
                   - !GetAtt TaskExecutionRole.Arn
-                  - !GetAtt CodeOnlyTaskRole.Arn
+                  - !GetAtt ModelInS3TaskRole.Arn
                 Condition:
                   StringEquals:
                     iam:PassedToService: ecs-tasks.amazonaws.com
@@ -203,7 +203,7 @@ Resources:
         - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
 
   # Approach B's container reads the model from S3 with this role.
-  CodeOnlyTaskRole:
+  ModelInS3TaskRole:
     Type: AWS::IAM::Role
     Properties:
       AssumeRolePolicyDocument:
@@ -252,16 +252,16 @@ Resources:
             Retries: 3
             StartPeriod: 30
 
-  CodeOnlyImageTaskDefinition:
+  ModelInS3TaskDefinition:
     Type: AWS::ECS::TaskDefinition
     Properties:
-      Family: iris-code-only-image
+      Family: iris-model-in-s3
       RequiresCompatibilities: [FARGATE]
       NetworkMode: awsvpc
       Cpu: "256"
       Memory: "512"
       ExecutionRoleArn: !GetAtt TaskExecutionRole.Arn
-      TaskRoleArn: !GetAtt CodeOnlyTaskRole.Arn
+      TaskRoleArn: !GetAtt ModelInS3TaskRole.Arn
       ContainerDefinitions:
         - Name: api
           Image: !Sub ${ImageRepository.RepositoryUri}:placeholder
@@ -300,13 +300,13 @@ Resources:
           SecurityGroups:
             - !Ref ApiSecurityGroup
 
-  CodeOnlyImageService:
+  ModelInS3Service:
     Type: AWS::ECS::Service
     Properties:
-      ServiceName: iris-code-only-image
+      ServiceName: iris-model-in-s3
       Cluster: !Ref Cluster
       LaunchType: FARGATE
-      TaskDefinition: !Ref CodeOnlyImageTaskDefinition
+      TaskDefinition: !Ref ModelInS3TaskDefinition
       DesiredCount: 0
       DeploymentConfiguration:
         DeploymentCircuitBreaker:
