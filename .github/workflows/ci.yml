@@ -31,9 +31,7 @@ jobs:
       - name: Train Model
         run: python src/model/train.py
       - name: Evaluate Model
-        run: |
-          python src/model/evaluate.py
-          python src/model/gate.py # exit 1 if below threshold
+        run: python src/model/evaluate.py # exit 1 if below threshold
       - name: Pytest (model, API)
         run: pytest tests/test_model.py tests/test_api.py
       # Picked up by the CD workflows via workflow_run.

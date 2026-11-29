@@ -16,7 +16,6 @@ services:
       && pytest -q tests/test_data.py
       && python src/model/train.py
       && python src/model/evaluate.py
-      && python src/model/gate.py
       && pytest -q tests/test_model.py tests/test_api.py"
 
   # Approach A: the model is baked into the image.
