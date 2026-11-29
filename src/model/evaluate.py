@@ -1,4 +1,4 @@
-"""Compute test-set metrics and exit 1 if accuracy is below the threshold."""
+"""Compute test-set metrics and exit 1 if accuracy or F1 is below its threshold."""
 
 import json
 import sys
@@ -22,13 +22,13 @@ def main() -> int:
     print(json.dumps(metrics, indent=2))
 
     # Quality gate: a non-zero exit stops CI before the model is shipped.
-    threshold = cfg["gate"]["min_accuracy"]
-    accuracy = metrics["accuracy"]
-    if accuracy < threshold:
-        print(f"FAIL: accuracy {accuracy:.4f} < {threshold}")
-        return 1
-    print(f"PASS: accuracy {accuracy:.4f} >= {threshold}")
-    return 0
+    failed = False
+    for name in ("accuracy", "f1"):
+        value, threshold = metrics[name], cfg["gate"][f"min_{name}"]
+        passed = value >= threshold
+        print(f"{'PASS' if passed else 'FAIL'}: {name} {value:.4f} {'>=' if passed else '<'} {threshold}")
+        failed = failed or not passed
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-# Training params and quality gate threshold. Change them here, not in code.
+# Training params and quality gate thresholds. Change them here, not in code.
 data:
   test_size: 0.2
   random_state: 42
@@ -9,3 +9,4 @@ model:
 
 gate:
   min_accuracy: 0.9
+  min_f1: 0.9
