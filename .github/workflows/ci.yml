@@ -16,8 +16,8 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -35,7 +35,7 @@ jobs:
       - name: Pytest (model, API)
         run: pytest tests/test_model.py tests/test_api.py
       # Picked up by the CD workflows via workflow_run.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: model
           path: artifacts/
