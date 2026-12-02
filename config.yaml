@@ -5,7 +5,7 @@ data:
 
 model:
   C: 1.0
-  max_iter: 200
+  max_iter: 100
 
 gate:
   min_accuracy: 0.9
